@@ -106,7 +106,7 @@ parsing_instructions = {
    },
 }
 ```
-Visit our [documentation](https://developers.oxylabs.io/scraper-apis/custom-parser/list-of-functions) to learn more about the available functions and how to use them.
+Visit our [documentation](https://developers.oxylabs.io/products/web-scraper-api/features/custom-parser) to learn more about the available functions and how to use them.
 
 ### Prepare payload
 ```python
