@@ -1,6 +1,6 @@
 # How to Build Walmart Price Tracker With Python
 
-[![Oxylabs promo code](https://raw.githubusercontent.com/oxylabs/product-integrations/refs/heads/master/Affiliate-Universal-1090x275.png)](https://oxylabs.io/pages/gitoxy?utm_source=877&utm_medium=affiliate&groupid=877&utm_content=walmart-price-tracker-github&transaction_id=102f49063ab94276ae8f116d224b67)
+[![Oxylabs promo code](https://raw.githubusercontent.com/oxylabs/product-integrations/refs/heads/master/Affiliate-Universal-1090x275.png)](https://oxylabs.io/pages/gitoxy?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&utm_campaign=banner&groupid=877)
 
 <p align="left">
   <a href="https://dashboard.oxylabs.io"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
@@ -12,7 +12,7 @@
 
 Follow this guide to learn how to track prices and availability of your desired Walmart products, and how to set up email alerts with the latest product and price change data.
 
-See the [full blog post](https://oxylabs.io/blog/walmart-price-tracker) for comprehensive explanations about each step.
+See the [full blog post](https://oxylabs.io/blog/walmart-price-tracker?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&groupid=877) for comprehensive explanations about each step.
 
 - [1. Install libraries](#1-install-libraries)
 - [2. Import libraries](#2-import-libraries)
