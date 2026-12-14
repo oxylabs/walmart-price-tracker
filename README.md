@@ -14,6 +14,10 @@ Follow this guide to learn how to track prices and availability of your desired 
 
 See the [full blog post](https://oxylabs.io/blog/walmart-price-tracker?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&groupid=877) for comprehensive explanations about each step.
 
+> **About this guide:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. It is kept for customers who already use Web Scraper API. If you are new to Oxylabs, use [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&groupid=877) and the [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&groupid=877) instead.
+
+
+- [What does a Walmart price tracker do?](#what-does-a-walmart-price-tracker-do)
 - [1. Install libraries](#1-install-libraries)
 - [2. Import libraries](#2-import-libraries)
 - [3. Inspect elements to prepare XPaths](#3-inspect-elements-to-prepare-xpaths)
@@ -34,6 +38,24 @@ See the [full blog post](https://oxylabs.io/blog/walmart-price-tracker?utm_sourc
   * [Compose email](#compose-email)
   * [Send email](#send-email)
 - [7. Full source code](#7-full-source-code)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What does a Walmart price tracker do?
+
+A price tracker watches a set of products over time rather than checking them once. Each run
+collects the current title, price and link for every product in a category, compares the result
+against what was stored last time, and reports what moved — including products that were not there
+before.
+
+Three pieces make that work: a reliable way to read a category page, somewhere to keep the
+history, and a rule for what counts as worth telling you about. This tutorial covers all three. The
+collection step uses the Walmart target with custom parsing instructions, so the response arrives
+as fields rather than HTML; the history is stored between runs; and the final step sends an email
+when something changes.
 
 ## 1. Install libraries
 ```bash
@@ -316,3 +338,56 @@ server.send_message(msg)
 server.quit()
 ```
 
+## Practical use cases
+
+| Use case | What you collect |
+| --- | --- |
+| Product titles | The name of every product in the tracked Walmart category |
+| Prices | The price of each product at the moment of the run |
+| Product links | The URL of each listing, so a result can be opened directly |
+| Price history | Each run appended to a stored history file for comparison |
+| Price changes | The difference against the previous run, and products newly added |
+| Email alerts | A message sent when prices move, with the changed rows in it |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+## FAQ
+
+### How often should it run?
+
+Daily is enough for most retail price movement, and it keeps the history readable. Run it from `cron` or a scheduled task so a failed run is visible, rather than leaving a long-lived loop.
+
+### What are parsing instructions?
+
+A small set of XPath rules sent with the request, telling the API which parts of the page to return as named fields. The response then contains title, price and link directly — no HTML parsing on your side. See the [Custom Parser documentation](https://developers.oxylabs.io/products/web-scraper-api/features/custom-parser?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&groupid=877).
+
+### Can I track a single product instead of a category?
+
+Yes. The category URL in the payload is the only thing that decides what is collected; point it at a product page and adjust the XPaths to match that layout.
+
+### Why do my XPaths stop matching?
+
+Because the markup changed, which retail sites do often. Keep the XPaths in one place — as this tutorial does — so a layout change is a small edit rather than a hunt through the code, and make the script fail loudly when a field comes back empty.
+
+### How do the email alerts work?
+
+The script composes a message from the changed rows and sends it over SMTP with credentials you configure. Any other channel works the same way: the alert step only needs the list of changes.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&groupid=877)
+- [Walmart price tracker](https://oxylabs.io/blog/walmart-price-tracker?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&groupid=877) — the full write-up
+- [Best Buy price tracker](https://github.com/oxylabs/best-buy-price-tracker) — the same build against another retailer
+- [Web Scraper API documentation](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=walmart-price-tracker&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
